@@ -23,7 +23,6 @@ class ApiClient {
       ),
     );
 
-    // 请求拦截器: 自动附加 token
     _dio.interceptors.add(
       InterceptorsWrapper(
         onRequest: (options, handler) async {
@@ -44,8 +43,6 @@ class ApiClient {
 
   Dio get dio => _dio;
 
-  // ── Token 管理 ──
-
   Future<String?> getToken() async {
     _token ??= (await SharedPreferences.getInstance()).getString('auth_token');
     return _token;
@@ -63,28 +60,26 @@ class ApiClient {
     await prefs.remove('auth_token');
   }
 
-  // ── 错误处理 ──
-
   String _getErrorMessage(DioException error) {
     switch (error.type) {
       case DioExceptionType.connectionTimeout:
-        return '连接超时，请检查网络';
+        return 'Connection timed out. Please check your network.';
       case DioExceptionType.sendTimeout:
-        return '发送超时，请检查网络';
+        return 'Request timed out while sending. Please check your network.';
       case DioExceptionType.receiveTimeout:
-        return '接收超时，请检查网络';
+        return 'Response timed out. Please check your network.';
       case DioExceptionType.badResponse:
         final data = error.response?.data;
         if (data is Map && data['error'] != null) {
           return data['error'];
         }
-        return '服务器错误 (${error.response?.statusCode})';
+        return 'Server error (${error.response?.statusCode})';
       case DioExceptionType.cancel:
-        return '请求已取消';
+        return 'Request was cancelled.';
       case DioExceptionType.connectionError:
-        return '网络连接失败';
+        return 'Network connection failed.';
       default:
-        return '未知错误';
+        return 'Unknown error.';
     }
   }
 }

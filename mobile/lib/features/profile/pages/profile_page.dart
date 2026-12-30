@@ -37,14 +37,14 @@ class _ProfilePageState extends State<ProfilePage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('退出登录'),
-        content: const Text('确定要退出当前账号吗？'),
+        title: const Text('Log out'),
+        content: const Text('Log out of the current account?'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(ctx, false), child: const Text('取消')),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
             style: TextButton.styleFrom(foregroundColor: AppColors.error),
-            child: const Text('退出'),
+            child: const Text('Log out'),
           ),
         ],
       ),
@@ -92,7 +92,7 @@ class _ProfilePageState extends State<ProfilePage> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  _user?.nickname ?? '未登录',
+                                  _user?.nickname ?? 'Not logged in',
                                   style: const TextStyle(
                                     fontSize: 18,
                                     fontWeight: FontWeight.bold,
@@ -102,7 +102,7 @@ class _ProfilePageState extends State<ProfilePage> {
                                 Text(
                                   _user != null
                                       ? '已练习 ${_user!.formattedPracticeTime}'
-                                      : '登录后同步数据',
+                                      : 'Log in to sync data',
                                   style: const TextStyle(
                                       color: AppColors.textSecondary),
                                 ),
@@ -171,7 +171,7 @@ class _ProfilePageState extends State<ProfilePage> {
                   const Divider(height: 32),
 
                   _buildMenuItem(Icons.settings, '设置', () {}),
-                  _buildMenuItem(Icons.help, '帮助与反馈', () {}),
+                  _buildMenuItem(Icons.help, 'Help & Feedback', () {}),
                   _buildMenuItem(Icons.info, '关于 DeepMusic', () {}),
 
                   const SizedBox(height: 16),
@@ -183,7 +183,7 @@ class _ProfilePageState extends State<ProfilePage> {
                       child: OutlinedButton.icon(
                         onPressed: _logout,
                         icon: const Icon(Icons.logout),
-                        label: const Text('退出登录'),
+                        label: const Text('Log out'),
                         style: OutlinedButton.styleFrom(
                           foregroundColor: AppColors.error,
                           side: const BorderSide(color: AppColors.error),

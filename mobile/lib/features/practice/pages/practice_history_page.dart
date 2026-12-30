@@ -69,7 +69,7 @@ class _PracticeHistoryPageState extends State<PracticeHistoryPage> {
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('删除记录'),
-        content: const Text('确定要删除这条练习记录吗？'),
+        content: const Text('Delete this practice record?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
@@ -93,7 +93,7 @@ class _PracticeHistoryPageState extends State<PracticeHistoryPage> {
           _records.removeWhere((r) => r.id == record.id);
         });
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('已删除')),
+          const SnackBar(content: Text('Deleted')),
         );
       }
     } catch (e) {
@@ -145,7 +145,7 @@ class _PracticeHistoryPageState extends State<PracticeHistoryPage> {
           Icon(Icons.history, size: 64, color: Colors.grey[300]),
           const SizedBox(height: 16),
           const Text(
-            '还没有练习记录',
+            'No practice records yet',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w500,
@@ -330,7 +330,7 @@ class _PracticeHistoryPageState extends State<PracticeHistoryPage> {
                       ),
                     ),
                     Text(
-                      '${record.overallScore.toInt()} 分',
+                      ' pts',
                       style: const TextStyle(
                         fontSize: 24,
                         fontWeight: FontWeight.w500,
@@ -446,15 +446,15 @@ class _PracticeHistoryPageState extends State<PracticeHistoryPage> {
   String _formatDuration(int seconds) {
     final m = seconds ~/ 60;
     final s = seconds % 60;
-    return '$m分${s}秒';
+    return '${m}m ${s}s';
   }
 
   String _formatDate(DateTime dt) {
     final now = DateTime.now();
     final diff = now.difference(dt);
     if (diff.inMinutes < 1) return '刚刚';
-    if (diff.inHours < 1) return '${diff.inMinutes}分钟前';
-    if (diff.inDays < 1) return '${diff.inHours}小时前';
+    if (diff.inHours < 1) return '${diff.inMinutes} minutes ago';
+    if (diff.inDays < 1) return '${diff.inHours} hours ago';
     if (diff.inDays < 7) return '${diff.inDays}天前';
     return '${dt.month}/${dt.day}';
   }

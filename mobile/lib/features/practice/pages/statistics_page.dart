@@ -60,8 +60,8 @@ class _StatisticsPageState extends State<StatisticsPage>
         bottom: TabBar(
           controller: _tabController,
           tabs: const [
-            Tab(text: '近7天'),
-            Tab(text: '近30天'),
+            Tab(text: 'Last 7 days'),
+            Tab(text: 'Last 30 days'),
             Tab(text: '全部'),
           ],
         ),
@@ -96,7 +96,7 @@ class _StatisticsPageState extends State<StatisticsPage>
 
                         // 最佳成绩
                         const Text(
-                          '最佳成绩',
+                          'Best Score',
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
@@ -251,7 +251,7 @@ class _StatisticsPageState extends State<StatisticsPage>
         child: Padding(
           padding: EdgeInsets.all(24),
           child: Center(
-            child: Text('暂无最佳成绩', style: TextStyle(color: Colors.grey)),
+            child: Text('No best score yet', style: TextStyle(color: Colors.grey)),
           ),
         ),
       );

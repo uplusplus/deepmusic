@@ -1,5 +1,5 @@
 import '../../score/models/score.dart';
-import 'note_event.dart';
+import '../models/note_event.dart';
 
 /// 音符评估结果
 class NoteEvaluation {
@@ -78,7 +78,7 @@ class PracticeReport {
   String get formattedDuration {
     final minutes = duration.inMinutes;
     final seconds = duration.inSeconds % 60;
-    return '${minutes}分${seconds}秒';
+    return '${minutes}m ${seconds}s';
   }
 
   /// 等级
@@ -153,16 +153,16 @@ class NoteEvaluator {
     final totalNotes = evaluations.where((e) => !e.isExtra).length;
     
     // 计算分数
-    final pitchScore = totalNotes > 0 
+    final double pitchScore = totalNotes > 0 
       ? (correct / totalNotes) * 100 
       : 0;
     
-    final avgTimingAccuracy = evaluations.isNotEmpty
+    final double avgTimingAccuracy = evaluations.isNotEmpty
       ? evaluations.map((e) => e.timingAccuracy).reduce((a, b) => a + b) / evaluations.length
       : 0;
-    final rhythmScore = avgTimingAccuracy * 100;
+    final double rhythmScore = avgTimingAccuracy * 100;
     
-    final overallScore = (pitchScore * 0.6 + rhythmScore * 0.4);
+    final double overallScore = (pitchScore * 0.6 + rhythmScore * 0.4);
 
     return PracticeReport(
       scoreId: scoreId,

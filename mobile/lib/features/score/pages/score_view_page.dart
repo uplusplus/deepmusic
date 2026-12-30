@@ -93,7 +93,7 @@ class _ScoreViewPageState extends ConsumerState<ScoreViewPage> {
   void _togglePlay() {
     if (_autoPlayer == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('需要乐谱数据才能播放')),
+        const SnackBar(content: Text('Score data is required before playback')),
       );
       return;
     }
@@ -214,7 +214,7 @@ class _ScoreViewPageState extends ConsumerState<ScoreViewPage> {
                       );
                     },
                     icon: const Icon(Icons.piano),
-                    label: const Text('开始练习'),
+                    label: const Text('Start Practice'),
                     style: ElevatedButton.styleFrom(
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       backgroundColor: AppColors.primary,
@@ -285,7 +285,7 @@ class _ScoreViewPageState extends ConsumerState<ScoreViewPage> {
         children: [
           _buildInfoChip(Icons.music_note, '${score.measures} 小节'),
           _buildInfoChip(Icons.timer, score.formattedDuration),
-          _buildInfoChip(Icons.play_circle_outline, '${score.playCount} 次'),
+          _buildInfoChip(Icons.play_circle_outline, ' plays'),
           _buildInfoChip(Icons.favorite, '${score.favoriteCount}'),
         ],
       ),

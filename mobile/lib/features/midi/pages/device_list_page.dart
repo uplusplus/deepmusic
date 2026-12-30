@@ -152,7 +152,7 @@ class _DeviceListPageState extends ConsumerState<DeviceListPage> {
         break;
       default:
         color = Colors.grey;
-        text = '未连接';
+        text = 'Disconnected';
         icon = Icons.circle_outlined;
     }
 
@@ -213,7 +213,7 @@ class _DeviceListPageState extends ConsumerState<DeviceListPage> {
           [
             if (device.manufacturer != null) device.manufacturer!,
             isUsb ? 'USB OTG' : '蓝牙 BLE',
-            if (isConnected) '· 已连接',
+            if (isConnected) 'Connected',
           ].join(' · '),
           style: const TextStyle(fontSize: 12),
         ),
@@ -245,7 +245,7 @@ class _DeviceListPageState extends ConsumerState<DeviceListPage> {
           ),
           const SizedBox(height: 8),
           const Text(
-            '请确保数字钢琴已开启\n蓝牙模式或 USB OTG 已连接',
+            'Make sure the digital piano is powered on and Bluetooth or USB OTG is connected.',
             textAlign: TextAlign.center,
             style: TextStyle(fontSize: 13, color: Colors.grey),
           ),

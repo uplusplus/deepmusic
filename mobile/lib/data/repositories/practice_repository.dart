@@ -20,7 +20,7 @@ class PracticeRepository {
       );
       return PracticeSessionStart.fromJson(response.data['data']);
     } on DioException catch (e) {
-      throw PracticeException(e.message ?? '开始练习失败');
+      throw PracticeException(e.message ?? 'Failed to start practice');
     }
   }
 

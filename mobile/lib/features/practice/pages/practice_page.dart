@@ -107,7 +107,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
   void _startPractice() {
     if (widget.score == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('乐谱数据未加载')),
+        const SnackBar(content: Text('Score data is not loaded')),
       );
       return;
     }
@@ -278,7 +278,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(_state == PracticeState.playing ? '练习中' : '准备练习'),
+        title: Text(_state == PracticeState.playing ? 'Practicing' : 'Ready to Practice'),
         actions: [
           if (_state == PracticeState.playing || _state == PracticeState.paused)
             IconButton(icon: const Icon(Icons.stop), onPressed: _stopPractice),
@@ -484,7 +484,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          _state == PracticeState.ready ? '按下琴键或点击开始' : '请先连接 MIDI 设备',
+                          _state == PracticeState.ready ? 'Press a key or tap start' : 'Please connect a MIDI device first',
                           style: const TextStyle(fontSize: 16),
                         ),
                       ],
@@ -533,7 +533,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
                 child: const Text('和弦', style: TextStyle(fontSize: 10, color: AppColors.primary)),
               ),
           ] else
-            const Text('—', style: TextStyle(fontSize: 24, color: Colors.grey)),
+            const Text('-', style: TextStyle(fontSize: 24, color: Colors.grey)),
 
           const Spacer(),
 
@@ -657,7 +657,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
         return ElevatedButton.icon(
           onPressed: _startPractice,
           icon: const Icon(Icons.play_arrow, size: 18),
-          label: const Text('开始练习'),
+          label: const Text('Start Practice'),
           style: ElevatedButton.styleFrom(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
             backgroundColor: AppColors.primary),
@@ -768,7 +768,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
 
             // 循环次数
             Text(
-              '第 ${_loopCycle + 1} 次',
+              'Loop ${_loopCycle + 1}',
               style: TextStyle(fontSize: 12, color: Colors.amber[800]),
             ),
 
@@ -896,7 +896,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('共 $_loopCycle 次循环'),
+            Text('Total loops: '),
             if (_loopBestScore != null)
               Text('最佳成绩: ${(_loopBestScore! * 100).toInt()}%',
                   style: const TextStyle(fontWeight: FontWeight.bold)),
@@ -940,7 +940,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
               _buildScoreRow('节奏', report.rhythmScore),
               const SizedBox(height: 24),
               Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
-                _buildReportStat('总音符', report.totalNotes.toString()),
+                _buildReportStat('Total notes', report.totalNotes.toString()),
                 _buildReportStat('正确', report.correctNotes.toString()),
                 _buildReportStat('错误', report.wrongNotes.toString()),
                 _buildReportStat('遗漏', report.missedNotes.toString()),
@@ -949,7 +949,7 @@ class _PracticePageState extends ConsumerState<PracticePage> {
               Row(children: [
                 Expanded(child: OutlinedButton(
                   onPressed: () { Navigator.pop(context); _resetPractice(); },
-                  child: const Text('再来一次'),
+                  child: const Text('Try Again'),
                 )),
                 const SizedBox(width: 12),
                 Expanded(child: ElevatedButton(

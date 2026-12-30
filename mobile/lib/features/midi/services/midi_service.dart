@@ -478,7 +478,7 @@ class MidiService {
       for (final d in midiDevices) {
         if (d.id == rawId) { targetDevice = d; break; }
       }
-      if (targetDevice == null) throw Exception('设备未找到');
+      if (targetDevice == null) throw Exception('Device not found');
 
       await _midiCommand.connectToDevice(targetDevice);
       _startBleMidiListening();
@@ -617,6 +617,38 @@ class MidiService {
 
   void sendTestEvent(MidiEvent event) {
     _midiEventController.add(event);
+  }
+
+  void sendNoteOn(int note, int velocity, {int channel = 0}) {
+    final status = 0x90 | (channel & 0x0F);
+    final data = Uint8List.fromList([
+      status,
+      note.clamp(0, 127),
+      velocity.clamp(0, 127),
+    ]);
+    _sendMidiData(data);
+  }
+
+  void sendNoteOff(int note, {int channel = 0}) {
+    final status = 0x80 | (channel & 0x0F);
+    final data = Uint8List.fromList([
+      status,
+      note.clamp(0, 127),
+      0,
+    ]);
+    _sendMidiData(data);
+  }
+
+  void _sendMidiData(Uint8List data) {
+    if (_connectionType == MidiConnectionType.usb && _usbPort != null) {
+      _usbPort!.write(data);
+      return;
+    }
+
+    _midiCommand.sendData(
+      data,
+      deviceId: _connectedDevice?.id.replaceFirst('ble_', ''),
+    );
   }
 
   void dispose() {

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { body, query, param } from 'express-validator';
+import { body, query } from 'express-validator';
 import { validate } from '../middleware/validate.js';
 import { AppError } from '../middleware/error.js';
 import { PrismaClient } from '@prisma/client';

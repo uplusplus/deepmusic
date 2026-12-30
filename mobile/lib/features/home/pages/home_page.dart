@@ -67,7 +67,7 @@ class HomePage extends ConsumerWidget {
 
               // 快速开始
               const Text(
-                '快速开始',
+                'Quick Start',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -80,7 +80,7 @@ class HomePage extends ConsumerWidget {
 
               // 最近练习
               const Text(
-                '最近练习',
+                'Recent Practice',
                 style: TextStyle(
                   fontSize: 20,
                   fontWeight: FontWeight.bold,
@@ -142,7 +142,7 @@ class HomePage extends ConsumerWidget {
                   Text(
                     isConnected
                         ? (deviceName ?? 'MIDI 设备')
-                        : (isConnecting ? '正在连接...' : '连接电钢琴'),
+                        : (isConnecting ? 'Connecting...' : 'Connect Piano'),
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 18,
@@ -153,7 +153,7 @@ class HomePage extends ConsumerWidget {
                   Text(
                     isConnected
                         ? '点击管理连接'
-                        : (isConnecting ? '请稍候' : '点击连接 MIDI 设备'),
+                        : (isConnecting ? 'Please wait' : 'Tap to connect a MIDI device'),
                     style: TextStyle(
                       color: Colors.white.withOpacity(0.8),
                     ),
@@ -175,7 +175,7 @@ class HomePage extends ConsumerWidget {
     final items = [
       _QuickStartItem(
         icon: Icons.library_music,
-        title: '乐谱库',
+        title: 'Score Library',
         subtitle: '浏览曲谱',
         color: AppColors.secondary,
         onTap: () => Navigator.of(context).pushNamed(AppRouter.scoreLibrary),
@@ -183,7 +183,7 @@ class HomePage extends ConsumerWidget {
       _QuickStartItem(
         icon: Icons.piano,
         title: '自由练习',
-        subtitle: '开始弹奏',
+        subtitle: 'Start playing',
         color: AppColors.accent,
         onTap: () {
           // TODO: 实现自由练习
@@ -271,11 +271,11 @@ class HomePage extends ConsumerWidget {
             ),
             SizedBox(height: 16),
             Text(
-              '还没有练习记录',
+              'No practice records yet',
               style: TextStyle(color: AppColors.textSecondary),
             ),
             Text(
-              '开始你的第一次练习吧！',
+              'Start your first practice session.',
               style: TextStyle(color: AppColors.textHint, fontSize: 12),
             ),
           ],
@@ -298,7 +298,7 @@ class HomePage extends ConsumerWidget {
         BottomNavigationBarItem(
           icon: Icon(Icons.library_music_outlined),
           activeIcon: Icon(Icons.library_music),
-          label: '乐谱库',
+          label: 'Scores',
         ),
         BottomNavigationBarItem(
           icon: Icon(Icons.person_outline),

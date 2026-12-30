@@ -78,7 +78,7 @@ class MusicXmlParser {
 
   static _ScoreMetadata _parseMetadata(XmlElement scoreElement) {
     String title = '未知曲目';
-    String composer = '未知作曲家';
+    String composer = 'Unknown composer';
     int tempo = 120;
 
     // 标题: work → work-title

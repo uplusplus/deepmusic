@@ -43,7 +43,7 @@ class _ScoreLibraryPageState extends ConsumerState<ScoreLibraryPage>
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('乐谱库'),
+        title: const Text('Score Library'),
         bottom: TabBar(
           controller: _tabController,
           isScrollable: true,

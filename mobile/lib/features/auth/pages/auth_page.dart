@@ -130,7 +130,7 @@ class _AuthPageState extends State<AuthPage> {
                     controller: _nicknameController,
                     decoration: InputDecoration(
                       labelText: '昵称',
-                      hintText: '给自己取个名字',
+                      hintText: 'Choose a nickname',
                       prefixIcon: const Icon(Icons.person_outline),
                       border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(12),
@@ -156,10 +156,10 @@ class _AuthPageState extends State<AuthPage> {
                   textInputAction: TextInputAction.next,
                   validator: (value) {
                     if (value == null || value.trim().isEmpty) {
-                      return '请输入邮箱';
+                      return 'Please enter your email';
                     }
                     if (!value.contains('@')) {
-                      return '请输入有效邮箱';
+                      return 'Please enter a valid email';
                     }
                     return null;
                   },
@@ -172,7 +172,7 @@ class _AuthPageState extends State<AuthPage> {
                   controller: _passwordController,
                   decoration: InputDecoration(
                     labelText: '密码',
-                    hintText: '至少 6 位',
+                    hintText: 'At least 6 characters',
                     prefixIcon: const Icon(Icons.lock_outline),
                     suffixIcon: IconButton(
                       icon: Icon(
@@ -193,10 +193,10 @@ class _AuthPageState extends State<AuthPage> {
                   onFieldSubmitted: (_) => _submit(),
                   validator: (value) {
                     if (value == null || value.isEmpty) {
-                      return '请输入密码';
+                      return 'Please enter your password';
                     }
                     if (value.length < 6) {
-                      return '密码至少 6 位';
+                      return 'Password must be at least 6 characters';
                     }
                     return null;
                   },
@@ -240,13 +240,13 @@ class _AuthPageState extends State<AuthPage> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Text(
-                      _isLogin ? '还没有账号？' : '已有账号？',
+                      _isLogin ? 'Need an account?' : 'Already have an account?',
                       style: const TextStyle(color: AppColors.textSecondary),
                     ),
                     TextButton(
                       onPressed: _isLoading ? null : _toggleMode,
                       child: Text(
-                        _isLogin ? '立即注册' : '去登录',
+                        _isLogin ? 'Sign up' : 'Log in',
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                     ),
